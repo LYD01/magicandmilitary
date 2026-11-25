@@ -1,6 +1,7 @@
 export { CHAPTERS, type Chapter } from "./chapters";
 export { IMAGES_ENABLED } from "./features";
 export {
+	CONTACT_EMAIL,
 	SITE_DESCRIPTION,
 	SITE_TITLE,
 	SITE_URL,

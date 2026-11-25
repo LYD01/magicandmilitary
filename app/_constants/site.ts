@@ -18,6 +18,9 @@ export function getSupportHref(source: SupportSource): string {
 	return `${SUPPORT_URL}?client_reference_id=${source}`;
 }
 
+/** Public contact address shown in the footer as a `mailto:` link. */
+export const CONTACT_EMAIL = "magicandmilitary@gmail.com";
+
 export type SocialLink = {
 	name: string;
 	href: string;

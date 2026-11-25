@@ -1,4 +1,4 @@
-import { SOCIAL_LINKS, getSupportHref } from "@constants";
+import { CONTACT_EMAIL, SOCIAL_LINKS, getSupportHref } from "@constants";
 
 function SocialIcon({ name }: { name: string }) {
 	switch (name) {
@@ -35,10 +35,24 @@ function SocialIcon({ name }: { name: string }) {
 					<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.38 1.04-.45 1.58-.14 1.33.96 2.49 2.27 2.59 1.07.06 2.1-.31 2.84-1.06.59-.58.99-1.35 1.11-2.16.06-.47.09-.94.1-1.42.01-2.96 0-5.92.02-8.88z" />
 				</svg>
 			);
+		case "Mail":
+			return (
+				<svg
+					aria-hidden="true"
+					className="h-6 w-6"
+					fill="currentColor"
+					viewBox="0 0 24 24"
+				>
+					<path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+				</svg>
+			);
 		default:
 			return null;
 	}
 }
+
+const iconLinkClassName =
+	"inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
 export function SiteFooter() {
 	return (
@@ -67,7 +81,7 @@ export function SiteFooter() {
 					{SOCIAL_LINKS.map((link) => (
 						<li key={link.name}>
 							<a
-								className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+								className={iconLinkClassName}
 								href={link.href}
 								rel="noopener noreferrer"
 								target="_blank"
@@ -77,6 +91,12 @@ export function SiteFooter() {
 							</a>
 						</li>
 					))}
+					<li>
+						<a className={iconLinkClassName} href={`mailto:${CONTACT_EMAIL}`}>
+							<span className="sr-only">Email {CONTACT_EMAIL}</span>
+							<SocialIcon name="Mail" />
+						</a>
+					</li>
 				</ul>
 			</nav>
 			<p hidden>
