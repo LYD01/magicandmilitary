@@ -2,6 +2,9 @@
 
 export const SITE_TITLE = "Magic and Military";
 
+/** Footer copyright year (static so prerender stays stable). */
+export const COPYRIGHT_YEAR = 2026;
+
 /** Canonical origin used by `sitemap.ts` and `robots.ts`. Update when the production domain is final. */
 export const SITE_URL = "https://magicandmilitary.com";
 

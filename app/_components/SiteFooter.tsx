@@ -1,4 +1,10 @@
-import { CONTACT_EMAIL, SOCIAL_LINKS, getSupportHref } from "@constants";
+import {
+	CONTACT_EMAIL,
+	COPYRIGHT_YEAR,
+	SITE_TITLE,
+	SOCIAL_LINKS,
+	getSupportHref,
+} from "@constants";
 
 function SocialIcon({ name }: { name: string }) {
 	switch (name) {
@@ -56,7 +62,7 @@ const iconLinkClassName =
 
 export function SiteFooter() {
 	return (
-		<footer className="w-full px-4 pb-8 pt-10 sm:px-6">
+		<footer className="mt-auto w-full px-4 pt-10 pb-2.5 sm:px-6">
 			<p className="mb-4 text-center">
 				<a
 					className="link-classic inline-flex items-center gap-2 py-2"
@@ -99,6 +105,9 @@ export function SiteFooter() {
 					</li>
 				</ul>
 			</nav>
+			<p className="mt-3 text-center text-sm text-foreground">
+				© {COPYRIGHT_YEAR} {SITE_TITLE}. All rights reserved.
+			</p>
 			<p hidden>
 				<a
 					href="https://icons8.com/icon/zPzvtPRxYIfS/magic-crystal-ball"
