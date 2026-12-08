@@ -13,6 +13,7 @@
 html.dark {
 	--canvas: #45433d;
 	--foreground: #e8e4dc;
+	--chapter-prose: #fff;
 	--hero-ink: #e0ddd4;
 	--link: #8ab4ff;
 	color-scheme: dark;
@@ -672,6 +673,7 @@ body {
 	width: 100%;
 	max-width: 38rem;
 	margin-inline: auto;
+	color: var(--chapter-prose, inherit);
 	font-family: Georgia, "Times New Roman", serif;
 	font-size: 1.125rem;
 	line-height: 1.8;
