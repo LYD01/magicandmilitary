@@ -2,7 +2,8 @@ import "server-only";
 
 import { cacheLife } from "next/cache";
 
-import { CHAPTERS, type Chapter } from "@constants";
+import { CHAPTERS, type Chapter, IMAGES_ENABLED } from "@constants";
+import { getChapterText } from "@/lib/chapterText";
 
 /**
  * True when `publishedAt` is at or before `at`.
@@ -35,4 +36,25 @@ export async function getPublishedChapter(
 ): Promise<Chapter | undefined> {
 	const chapters = await getPublishedChapters();
 	return chapters.find((chapter) => chapter.slug === slug);
+}
+
+/** Published chapters that should appear as links on the home page. */
+export async function getLinkableChapterSlugs(): Promise<string[]> {
+	"use cache";
+	cacheLife("hours");
+
+	const chapters = await getPublishedChapters();
+	if (IMAGES_ENABLED) {
+		return chapters
+			.filter((chapter) => chapter.pageCount > 0)
+			.map((chapter) => chapter.slug);
+	}
+
+	const slugs: string[] = [];
+	for (const chapter of chapters) {
+		if (await getChapterText(chapter.slug)) {
+			slugs.push(chapter.slug);
+		}
+	}
+	return slugs;
 }

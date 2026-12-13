@@ -22,8 +22,8 @@ export const CHAPTERS: Chapter[] = [
 	},
 	{
 		slug: "chapter-2",
-		label: "Chapter 2",
+		label: "Chapter 2: 3 Kingdoms",
 		pageCount: 0,
-		publishedAt: "2099-01-01T00:00:00Z",
+		publishedAt: "2026-12-13T00:00:00Z",
 	},
 ];

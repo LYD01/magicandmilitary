@@ -1,9 +1,13 @@
 import { BookmarkList, ChapterList, SiteFooter, TitleHero } from "@components";
 import { IMAGES_ENABLED } from "@constants";
-import { getPublishedChapters } from "@/lib/publishedChapters";
+import {
+	getLinkableChapterSlugs,
+	getPublishedChapters,
+} from "@/lib/publishedChapters";
 
 export default async function Home() {
 	const chapters = await getPublishedChapters();
+	const linkableSlugs = await getLinkableChapterSlugs();
 
 	return (
 		<div className="flex min-h-full flex-1 flex-col bg-canvas">
@@ -19,9 +23,7 @@ export default async function Home() {
 							}))}
 						/>
 					) : null}
-					<ChapterList
-						publishedSlugs={chapters.map((chapter) => chapter.slug)}
-					/>
+					<ChapterList linkableSlugs={linkableSlugs} />
 				</div>
 			</main>
 			<SiteFooter />

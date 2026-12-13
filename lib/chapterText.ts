@@ -3,6 +3,8 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+import { cacheLife } from "next/cache";
+
 import { CHAPTERS } from "@constants";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "chapters");
@@ -16,6 +18,9 @@ const CONTENT_DIR = path.join(process.cwd(), "content", "chapters");
 export async function getChapterText(
 	slug: string,
 ): Promise<string | undefined> {
+	"use cache";
+	cacheLife("hours");
+
 	if (!CHAPTERS.some((chapter) => chapter.slug === slug)) {
 		return undefined;
 	}

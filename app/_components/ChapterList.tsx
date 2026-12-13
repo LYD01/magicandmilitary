@@ -3,12 +3,12 @@ import Link from "next/link";
 import { CHAPTERS } from "@constants";
 
 type ChapterListProps = {
-	/** Slugs whose `publishedAt` has passed. The clock read stays in `getPublishedChapters`. */
-	publishedSlugs: readonly string[];
+	/** Slugs that should render as chapter links (published + readable content). */
+	linkableSlugs: readonly string[];
 };
 
-export function ChapterList({ publishedSlugs }: ChapterListProps) {
-	const published = new Set(publishedSlugs);
+export function ChapterList({ linkableSlugs }: ChapterListProps) {
+	const linkable = new Set(linkableSlugs);
 
 	return (
 		<section
@@ -21,7 +21,7 @@ export function ChapterList({ publishedSlugs }: ChapterListProps) {
 			<ol className="list-inside list-decimal space-y-2 text-center text-base leading-relaxed sm:text-lg">
 				{CHAPTERS.map((chapter) => (
 					<li key={chapter.slug}>
-						{published.has(chapter.slug) && chapter.pageCount > 0 ? (
+						{linkable.has(chapter.slug) ? (
 							<Link className="link-classic" href={`/${chapter.slug}`}>
 								{chapter.label}
 							</Link>

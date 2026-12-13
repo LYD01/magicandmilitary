@@ -9,6 +9,7 @@ import {
 	SupportCard,
 } from "@components";
 import { IMAGES_ENABLED } from "@constants";
+import { chapterReaderTitle } from "@utils";
 import { getChapterPages } from "@/lib/chapterManifest";
 import { getChapterText } from "@/lib/chapterText";
 import {
@@ -25,7 +26,7 @@ export async function generateMetadata({
 	params,
 }: PageProps<"/[chapter]">): Promise<Metadata> {
 	const chapter = await getPublishedChapter((await params).chapter);
-	return chapter ? { title: chapter.label } : {};
+	return chapter ? { title: chapterReaderTitle(chapter.label) } : {};
 }
 
 export default async function ChapterPage({ params }: PageProps<"/[chapter]">) {
@@ -51,7 +52,7 @@ export default async function ChapterPage({ params }: PageProps<"/[chapter]">) {
 					</Link>
 				</nav>
 				<h1 className="text-center text-2xl font-semibold sm:text-3xl">
-					{chapter.label}
+					{chapterReaderTitle(chapter.label)}
 				</h1>
 				{pages.length > 0 ? (
 					<>
